@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "better-auth": "^1.7.16",
+    "hono": "^4.13.26"
+  }
+}
