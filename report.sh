@@ -20,12 +20,12 @@ trap 'rm -rf "$dir"' EXIT
 
 # OSV-Scanner, pinned by version and checksum. From the release's
 # osv-scanner_SHA256SUMS file: update all four together.
-OSV_VERSION=v2.7.0
+OSV_VERSION=v2.8.1
 case "$(uname -s)-$(uname -m)" in
-  Linux-aarch64|Linux-arm64) PLATFORM=linux_arm64;  SHA=4061ef4c021ed3c47f203b818f337e351336cc5cd67c0274fc36bd1dfc728dd7 ;;
-  Linux-x86_64)              PLATFORM=linux_amd64;  SHA=160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b ;;
-  Darwin-arm64)              PLATFORM=darwin_arm64; SHA=d4926ef8da134332543be276dff157e4c170f99ad91fc48e89448a8816bdf70b ;;
-  Darwin-x86_64)             PLATFORM=darwin_amd64; SHA=e82c5df7ab0a42dff29a1cd0660711447b56b4c0483ff66ad8634df10fd81a45 ;;
+  Linux-aarch64|Linux-arm64) PLATFORM=linux_arm64;  SHA=883a9bd165b837e92a745ec87d7a307d663420009f553d1a78415a399a7d63fc ;;
+  Linux-x86_64)              PLATFORM=linux_amd64;  SHA=57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f ;;
+  Darwin-arm64)              PLATFORM=darwin_arm64; SHA=93c32a5854767fe0d99a5065ee082d9d9f62a20499b3dae2d0d7d21e62d84fe5 ;;
+  Darwin-x86_64)             PLATFORM=darwin_amd64; SHA=a4c9f489224ef5e0696fb7bb4d85bacdf24b668107af0c072f91298d68662c45 ;;
   *) PLATFORM="" ;;
 esac
 
