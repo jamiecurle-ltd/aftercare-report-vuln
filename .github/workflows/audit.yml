@@ -1,0 +1,35 @@
+name: Audit
+
+# Every night: reports this action's own dependencies to Aftercare, using the
+# action itself. It has no packages, but every repo that uses it downloads and
+# runs OSV-Scanner, so what's scanned is the dependency list (go.mod) of the
+# OSV-Scanner version pinned in report.sh.
+#
+# This can't see problems in the GitHub Actions the workflows use: OSV can't
+# match their versions. Dependabot keeps those up to date (dependabot.yml).
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get the pinned OSV-Scanner's dependency list
+        run: |
+          version=$(sed -n 's/^OSV_VERSION=//p' report.sh)
+          mkdir osv-scanner
+          curl -fsSL -o osv-scanner/go.mod "https://raw.githubusercontent.com/google/osv-scanner/${version:?}/go.mod"
+      # Runs even if the download failed: with no go.mod to scan, Aftercare is
+      # told the audit failed, not that it's clear.
+      - name: Report to Aftercare
+        if: ${{ !cancelled() }}
+        uses: ./
+        with:
+          token: ${{ secrets.AFTERCARE_TOKEN }}
+          lockfile: osv-scanner/go.mod

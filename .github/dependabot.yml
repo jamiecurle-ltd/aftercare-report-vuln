@@ -1,0 +1,10 @@
+# Weekly PRs to update the actions the workflows use. Dependabot updates the
+# pinned commit SHA and the version comment beside it together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
