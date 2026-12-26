@@ -114,5 +114,9 @@ size is advisory text.
 To update OSV-Scanner, change `OSV_VERSION` and all four checksums in
 `report.sh` from the release's `osv-scanner_SHA256SUMS` file.
 
+`.github/workflows/audit.yml` reports this repository to Aftercare every night.
+The action has no dependencies, so it scans those of the OSV-Scanner version
+pinned in `report.sh`. Dependabot keeps the workflows' actions up to date.
+
 The Aftercare side lives in the fredo repository (`app/src/ingest.ts`), which
 holds the authoritative version of [CONTRACT.md](CONTRACT.md)'s rules.
