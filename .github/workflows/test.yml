@@ -90,7 +90,7 @@ jobs:
         run: test "${{ steps.wrong-token.outcome }}" = failure
 
       - name: Check what Aftercare received
-        run: node test/check-log.mjs "$RUNNER_TEMP/aftercare.log" 204:vulnerable:6 204:vulnerable:7 204:vulnerable:13 204:error:0 401
+        run: node test/check-log.mjs "$RUNNER_TEMP/aftercare.log" 204:vulnerable:5 204:vulnerable:7 204:vulnerable:12 204:error:0 401
 
   hex-retired:
     name: The action with hex-retired (Elixir)
@@ -153,4 +153,4 @@ jobs:
           AFTERCARE_URL: http://127.0.0.1:8811
         run: /var/run/act/actions/aftercare/report.sh
       - name: Check what Aftercare received
-        run: node test/check-log.mjs /tmp/aftercare.log 204:vulnerable:6
+        run: node test/check-log.mjs /tmp/aftercare.log 204:vulnerable:5
